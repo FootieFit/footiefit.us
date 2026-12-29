@@ -23,26 +23,13 @@
   });
 })();
 
-// Header scroll behavior — add subtle background on scroll
-(function () {
-  const header = document.querySelector('.site-header');
-  if (!header) return;
-
-  let ticking = false;
-  window.addEventListener('scroll', () => {
-    if (!ticking) {
-      requestAnimationFrame(() => {
-        if (window.scrollY > 60) {
-          header.style.background = 'rgba(0, 0, 0, 0.97)';
-        } else {
-          header.style.background = 'rgba(0, 0, 0, 0.92)';
-        }
-        ticking = false;
-      });
-      ticking = true;
-    }
+// Preselect the training interest when a button names one
+document.querySelectorAll('[data-interest]').forEach(link => {
+  link.addEventListener('click', () => {
+    const select = document.getElementById('trainingInterest');
+    if (select) select.value = link.dataset.interest;
   });
-})();
+});
 
 // Analytics helper: sends a GA4 event if the Google tag is loaded. Never send names, emails, or phone numbers.
 function ffTrack(name, params) {
