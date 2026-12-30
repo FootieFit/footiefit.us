@@ -42,6 +42,8 @@ function ffTrack(name, params) {
 (function () {
   const form = document.getElementById('contactForm');
   if (!form) return;
+  const FF_APP = 'https://script.google.com/macros/s/AKfycbwghWGew2Mji2GwRFoDnXaTgbJrudFevzYrbg-BaHummQo-bqG4FK6cl8SWUf5hAPM/exec';
+  const formRef = Date.now().toString(36) + Math.random().toString(36).slice(2, 10); // Trying again never adds the lead twice.
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -52,12 +54,22 @@ function ffTrack(name, params) {
 
     const formData = new FormData(form);
 
-    fetch('https://api.web3forms.com/submit', {
-      method: 'POST',
-      body: formData
-    })
-    .then(res => res.json())
-    .then(data => {
+    // The form goes to our inbox and straight to the Sales list in the app. One arriving is enough.
+    const lead = {};
+    formData.forEach((v, k) => { if (k !== 'access_key' && k !== 'redirect') lead[k] = String(v); });
+    lead.ref = formRef;
+    const toInbox = fetch('https://api.web3forms.com/submit', { method: 'POST', body: formData, keepalive: true })
+      .then(res => res.json()).then(d => !!d.success);
+    const toApp = fetch(FF_APP, { method: 'POST', body: JSON.stringify({ name: 'webLead', args: lead }), keepalive: true })
+      .then(res => res.json()).then(d => !!(d.value && d.value.ok));
+    let networkDown = 0;
+    const either = new Promise(resolve => {
+      let left = 2;
+      [toInbox, toApp].forEach(p => p.catch(() => { networkDown++; return false; }).then(ok => { if (ok) resolve({ success: true }); else if (--left === 0) resolve({ success: false }); }));
+    });
+
+    either.then(data => {
+      if (!data.success && networkDown === 2) throw new Error('network');
       if (data.success) {
         const subjectEl = form.querySelector('input[name="subject"]');
         const trainingEl = form.querySelector('[name="training"]');
