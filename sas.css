@@ -523,3 +523,13 @@
 .sas-inner { max-width: calc(var(--content-wide) + 2 * var(--gutter)); padding-inline: var(--gutter); }
 .sas-split-text { padding-left: max(var(--gutter), calc((100vw - var(--content-wide)) / 2)); }
 @media (max-width: 860px) { .sas-hero .hero-media img { object-position: 50% 0; } }
+
+/* Class photo: same rounded frame and page margins as the homepage photos */
+.sas-split { max-width: calc(var(--content-wide) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); min-height: 0; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.sas-split-text { padding: clamp(2.5rem, 5vw, 5rem) 0; }
+.sas-split-image { min-height: 0; overflow: visible; }
+.sas-split-image img { position: static; height: auto; aspect-ratio: 4 / 3; border-radius: var(--radius); }
+@media (max-width: 800px) {
+  .sas-split { padding-top: var(--space-12); }
+  .sas-split-text { padding-top: 0; }
+}

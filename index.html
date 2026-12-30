@@ -25,7 +25,7 @@
   <link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&display=swap" rel="stylesheet">
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="base.css?v=3">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=12">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
@@ -64,10 +64,17 @@
   </header>
 
   <main id="main">
-    <section class="hero">
-      <div class="hero-media"><img src="img/hero-1600.webp" srcset="img/hero-800.webp 800w, img/hero-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 58vw" alt="Athlete sprinting through timing gates while a Footie Fit coach and teammates watch" width="1600" height="1549" fetchpriority="high" decoding="async"></div>
+    <section class="hero hero--video" data-video>
+      <div class="hero-media">
+        <picture>
+          <source media="(max-width: 860px)" srcset="video/hero-tall.webp" width="540" height="960">
+          <img src="video/hero-wide.webp" alt="Footie Fit coach demonstrating a change of direction in the gym" width="1600" height="900" fetchpriority="high" decoding="async">
+        </picture>
+        <video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-src="video/hero-wide.mp4" data-src-phone="video/hero-tall.mp4"></video>
+      </div>
+      <button type="button" class="video-toggle" aria-label="Play background video" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
       <div class="hero-content">
-        <h1>Faster. Stronger. Measured.</h1>
+        <h1><span>Faster.</span> <span>Stronger.</span> <span>Measured.</span></h1>
         <p class="hero-sub">Soccer speed, strength, and agility training for middle and high school athletes in Franklin and Brentwood.</p>
         <div class="actions">
           <a href="#contact" class="btn-solid" data-interest="group">Claim a free class</a>
@@ -78,13 +85,13 @@
 
     <section class="trust" aria-label="Trusted by">
       <p><span>Trusted by</span> <strong>Trevecca University Soccer</strong> <strong>TSSA ODP</strong></p>
-      <p><strong>5.0 on Google</strong> <span>from 22 reviews</span></p>
+      <p><strong>5.0 on Google</strong> <span>from 32 reviews</span></p>
     </section>
 
     <section class="section about" id="about">
       <div class="wrap about-grid">
         <div>
-          <h2>Training made for soccer</h2>
+          <h2>Training Made for Soccer</h2>
           <p class="lead">Team practice builds the team. We build the athlete, with coached work on sprinting, cutting, stopping, strength, and conditioning.</p>
           <p>Our coaches have 10+ years of experience and have trained 500+ athletes from every club and level.</p>
           <ol class="steps">
@@ -93,19 +100,27 @@
             <li><h3>Retest</h3><p>You see what has improved and what comes next.</p></li>
           </ol>
         </div>
-        <div class="about-photo"><img src="img/sas-1600.webp" srcset="img/sas-800.webp 800w, img/sas-1600.webp 1124w" sizes="(max-width: 860px) 100vw, 44vw" alt="Athlete driving forward against a resistance band on the field" width="1124" height="1794" loading="lazy" decoding="async"></div>
+        <div class="about-media">
+        <div class="about-video" data-video>
+          <img src="video/jump-green.webp" alt="Footie Fit coach performing a drop jump test beside a tablet showing the results" width="720" height="1280" loading="lazy" decoding="async">
+          <video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-src="video/jump-green.mp4"></video>
+          <button type="button" class="video-toggle" aria-label="Play background video" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+        </div>
+          <img src="img/green-timing-800.webp" alt="Athlete sprinting past a timing sensor in the gym" width="800" height="800" loading="lazy" decoding="async">
+          <img src="img/green-results-800.webp" alt="Two Footie Fit coaches reviewing results on a tablet" width="800" height="800" loading="lazy" decoding="async">
+        </div>
       </div>
     </section>
 
     <section class="section section--tint" id="training">
       <div class="wrap">
         <div class="section-head">
-          <h2>Choose how to train</h2>
+          <h2>Choose How to Train</h2>
           <p>Pick small-group classes, private sessions, or both. Add Footie Fit+ to save on either one.</p>
         </div>
         <div class="offers">
           <article class="offer" id="service-classes">
-            <img src="img/group-1600.webp" srcset="img/group-800.webp 800w, img/group-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 50vw" alt="Footie Fit coach leading four athletes through overhead medicine ball work" width="1600" height="1294" loading="lazy" decoding="async">
+            <img src="img/green-sprint-1600.webp" srcset="img/green-sprint-800.webp 800w, img/green-sprint-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 50vw" alt="Two athletes sprinting against resistance bands while their group watches" width="1600" height="1200" loading="lazy" decoding="async">
             <div class="offer-body">
               <h3>Speed &amp; Strength (SAS)</h3>
               <p>Coached small-group classes for middle and high school soccer players.</p>
@@ -122,7 +137,7 @@
             </div>
           </article>
           <article class="offer" id="service-private">
-            <img src="img/private-1600.webp" srcset="img/private-800.webp 800w, img/private-1600.webp 1548w" sizes="(max-width: 860px) 100vw, 50vw" alt="Coach holding a resistance band while an athlete sprints on the field" width="1548" height="1386" loading="lazy" decoding="async">
+            <img src="img/green-private-1600.webp" srcset="img/green-private-800.webp 800w, img/green-private-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 50vw" alt="Footie Fit coach working one-on-one with an athlete on sprint position" width="1600" height="1200" loading="lazy" decoding="async">
             <div class="offer-body" id="service-group">
               <h3>Private Training</h3>
               <p>Sessions planned around your athlete&rsquo;s goals, position, and season.</p>
@@ -158,7 +173,7 @@
 
     <section class="section" id="coaches">
       <div class="wrap">
-        <div class="section-head"><h2>Meet the coaches</h2></div>
+        <div class="section-head"><h2>Meet the Coaches</h2></div>
         <div class="coach-grid">
           <article class="coach">
             <img src="img/coach-zlatko.webp?v=4" alt="Coach Zlatko Hundur" width="640" height="800" loading="lazy" decoding="async">
@@ -190,24 +205,98 @@
 
     <section class="section section--tint" id="results">
       <div class="wrap">
-        <div class="section-head"><h2>What families and athletes say</h2></div>
-        <div class="quotes">
-          <figure>
-            <blockquote>Footie Fit's personalized attention and tailored training plans are invaluable. The coaching staff uses hard data and consistent testing to help my son reach his full potential and reduce injuries. Truly a gift for any family of a college soccer athlete looking to elevate their game.</blockquote>
-            <figcaption>Sandy S., Google review</figcaption>
-          </figure>
-          <figure>
-            <blockquote>Was recommended to Coach Zlatko as my son was heading off to play collegiate soccer. I was quickly impressed with the structured approach. The measured improvements my son experienced were epic, which I'm certain contributed greatly to his collegiate performance.</blockquote>
-            <figcaption>Chris V., Google review</figcaption>
-          </figure>
-          <figure>
-            <blockquote>My son has done a few sessions with Footie Fit and really enjoys them! The workouts are fun, engaging, and a great challenge. The small class sizes mean everyone gets plenty of attention. Highly recommended!</blockquote>
-            <figcaption>Jaret P., Google review</figcaption>
-          </figure>
-          <figure>
-            <blockquote>Coach Z has trained me for 10 years of my life. He knows what he is doing. He and his staff will push you to do your best every time. Highly recommend.</blockquote>
-            <figcaption>J Dant, Google review</figcaption>
-          </figure>
+        <div class="section-head"><h2>What Families and Athletes Say</h2></div>
+        <div class="reviews" data-reviews>
+          <div class="review-track" tabindex="0" role="region" aria-label="Google reviews">
+            <figure class="review">
+              <blockquote>I LOVE FOOTIE FIT. I cannot say enough good things about this company and these people. They have changed my life for the better and I could not be more thankful. Whenever you sign up to join Footie Fit you aren’t just signing up to workout at the gym. You’re signing up to join a community that is cared for and trained by the best there is. I have been with Coach Z and Coach Carols for going on over a year now. You can tell how much they care about each one of their clients. They will push you both mentally and physically to get better. They will be there when the times are hard, and celebrate you when the times are really good. Coach Jamie has been an amazing addition to the company this year and continues to show so much excellence in everything she does. Since they have started coaching my team at Trevecca, there has been an undeniable change. The girls buy in everyday and the coaches give it their all every session. We all could not be more thankful for this amazing group and I can’t wait to see them flourish in the future!!</blockquote>
+              <figcaption><span>Jenna W.</span></figcaption>
+            </figure>
+            <figure class="review">
+              <blockquote>Having a high-quality, intensive, soccer-focused program covering strength, endurance, speed, agility, and nutrition in Williamson County is truly a gift providing my son with the best preparation for his upcoming college season. My athlete is participating in Footie Fit’s summer training program and it is exceeding all my expectations. The Footie Fit coaching staff uses hard data and consistent testing to provide knowledgeable and supportive assistance to help my son reach his full potential and reduce injuries. He can see his numbers improve each week of the program. The coaches create a motivating environment with their expertise and dedication, where the athletes push themselves to new limits. The camaraderie among the athletes is also fantastic, fostering a sense of teamwork, mutual encouragement, and competitiveness. Footie Fit’s personalized attention and tailored training plans are invaluable, teaching my son how to enhance his performance and recover effectively. I highly recommend this program to any family of a college soccer athlete looking to elevate their game and enter the season in peak condition.</blockquote>
+              <figcaption><span>Sandy S.</span></figcaption>
+            </figure>
+            <figure class="review">
+              <blockquote>Footie Fit has been a wonderful experience for my son! He completed the 10-week training program, and we were very happy with the support, coaching, and individual attention he received.</blockquote>
+              <figcaption><span>Barween M.</span></figcaption>
+            </figure>
+            <figure class="review">
+              <blockquote>As an athlete training to enter my freshman year of D1 college soccer, Coach Z has greatly helped me improve my speed, agility, and acceleration all while being incredibly kind and encouraging!! I look forward to training sessions because he pushes me to become a better player and I always come away having learned something new. This summer I participated in a pre-pro league with women several years older, and was able to keep up much easier than expected, which I attribute in no small part to my training at Footie Fit! Thank you Coach Z!!!</blockquote>
+              <figcaption><span>Ginger C.</span></figcaption>
+            </figure>
+            <figure class="review">
+              <blockquote>Carol has been training me for the last year and cannot recommend her high enough!!! She has helped transform my body to a lean muscular build and I’m stronger now at age 55 than I’ve ever been. She’s so encouraging, professional and has a lot of great energy. HIGHLY recommend!</blockquote>
+              <figcaption><span>Jill H.</span></figcaption>
+            </figure>
+            <figure class="review">
+              <blockquote>If you are looking for a place that will help you build better sports performance, Footiefit is the place for you. They are hands down the best in the business. I highly recommend their services.</blockquote>
+              <figcaption><span>Zulett C.</span></figcaption>
+            </figure>
+            <figure class="review">
+              <blockquote>My son has worked with the Footie Fit team multiple times over the past 5 yrs. He has gone into each engagement with a specific developmental target in mind like quickness, change of direction, straight line speed or strength and in each case, the Footie team were able to create a development environment to help him hit those objectives. This culminated in his engagement this summer with Footie Fit which was outstanding! He improved all of his athletic markers: strength, his 40 time, his 10yd time, reaction time and agility measures. To cap it all off, his Pacer fitness test results were the best he has ever registered by several hundred yards. He is as ready for his collegiate freshman soccer season as he could be athletically.</blockquote>
+              <figcaption><span>Craig P.</span></figcaption>
+            </figure>
+            <figure class="review">
+              <blockquote>Footie Fit is truly an excellent experience and I recommend it to anyone who is serious about improving in any sport. The way that the coaches design and tailor the program to create explosive and efficient athletes is incredible. I have never seen so much improvement in such a short period of time and it is all thanks to the program they have created and the way that the coaches push you to the limit.</blockquote>
+              <figcaption><span>Quintin M.</span></figcaption>
+            </figure>
+            <figure class="review">
+              <blockquote>My son has done a few sessions with Footie Fit and really enjoys them! The workouts are fun, engaging, and a great challenge. The small class sizes mean everyone gets plenty of attention. Highly recommend!</blockquote>
+              <figcaption><span>Jaret P.</span></figcaption>
+            </figure>
+            <figure class="review">
+              <blockquote>Was recommended to Coach Zlatko, as my son was heading off to play collegiate soccer. Uncertain what to expect, I was quickly impressed with the structured approach! The measured improvements my son experienced were epic, which I'm certain he could not have replicated if training solo. Without a doubt will have him again on the 2025 schedule!</blockquote>
+              <figcaption><span>Chris V.</span></figcaption>
+            </figure>
+            <figure class="review">
+              <blockquote>Coach Z has trained me for 10 Years of my life. He knows what he is doing. Great coach. He and his staff will push you to do your best every time. Highly Recommend.</blockquote>
+              <figcaption><span>J Dant</span></figcaption>
+            </figure>
+            <figure class="review">
+              <blockquote>Coach Z and all the other trainers push you to your physical barrier. They have specific workouts to be able to preform in your sport the best. I highly recommend training with footie fit if you want to reach your peak athleticism</blockquote>
+              <figcaption><span>Oliver J.</span></figcaption>
+            </figure>
+            <figure class="review">
+              <blockquote>Love this place and what impressed me the most were the coaches! The coaches are experienced, friendly and work towards your fitness needs as well as goals! Definitely recommend them!</blockquote>
+              <figcaption><span>Halmat Q.</span></figcaption>
+            </figure>
+            <figure class="review">
+              <blockquote>Welcoming environment with coaches that are passionate about their athletes performance. Coaches are well educated and always implement intention.</blockquote>
+              <figcaption><span>Brevin M.</span></figcaption>
+            </figure>
+            <figure class="review">
+              <blockquote>Great experience. A lot of competition and the coaches are great. They always push you to do your best. Great program.</blockquote>
+              <figcaption><span>Will B.</span></figcaption>
+            </figure>
+            <figure class="review">
+              <blockquote>Fantastic! Z personalized my workout program and even met with me 1 on 1 outside of our group sessions on numerous occasions to ensure that I was achieving my goals.</blockquote>
+              <figcaption><span>Rasheed S.</span></figcaption>
+            </figure>
+            <figure class="review">
+              <blockquote>The training is very useful and allows you to see your own improvement. The coaching is very organized and detailed.</blockquote>
+              <figcaption><span>Graham M.</span></figcaption>
+            </figure>
+            <figure class="review">
+              <blockquote>Focused coaching with an overall emphasis on performance and well being. Great environment for those looking to take performance to the next level.</blockquote>
+              <figcaption><span>Mark N.</span></figcaption>
+            </figure>
+            <figure class="review">
+              <blockquote>Great coaches. Amazing atmosphere!</blockquote>
+              <figcaption><span>Seth I.</span></figcaption>
+            </figure>
+            <figure class="review">
+              <blockquote>I would highly recommend Footie Fit. My son has been going to Footie Fit for almost a year now and his speed, agility and vertical jump are off the charts due to the coaches and great training at Footie Fit.</blockquote>
+              <figcaption><span>Kevin L.</span></figcaption>
+            </figure>
+          </div>
+          <div class="review-bar">
+            <a href="https://www.google.com/maps?cid=4335149672349454154" target="_blank" rel="noopener">Read all 32 reviews on Google</a>
+            <div class="review-nav" hidden>
+              <span class="review-count" aria-live="polite"></span>
+              <button type="button" data-dir="-1" aria-label="Previous reviews"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <button type="button" data-dir="1" aria-label="Next reviews"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -215,7 +304,7 @@
     <section class="section contact" id="contact">
       <div class="contact-inner">
         <div class="contact-info">
-          <h2>Start with a free class</h2>
+          <h2>Start With a Free Class</h2>
           <p class="lead">New athletes get their first Speed &amp; Strength class free. Tell us about your athlete and a coach will help you pick a time.</p>
           <p>Looking for private training? Use the same form to request an evaluation.</p>
           <p class="contact-lines">Franklin &amp; Brentwood, TN<br><a href="mailto:info@footiefit.us">info@footiefit.us</a></p>
@@ -305,6 +394,6 @@
     </div>
     <p class="footer-copy">&copy; 2026 Footie Fit. All rights reserved.</p>
   </footer>
-  <script src="main.js?v=4" defer></script>
+  <script src="main.js?v=9" defer></script>
 </body>
 </html>

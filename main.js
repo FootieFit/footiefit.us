@@ -117,3 +117,105 @@ document.addEventListener('click', function (e) {
     ffTrack('contact_click', { method: href.indexOf('tel:') === 0 ? 'phone' : 'email', page_path: window.location.pathname });
   }
 }, true);
+
+// Google reviews: new random order each visit, arrows or swipe, "Read more" on long ones
+(function () {
+  const root = document.querySelector('[data-reviews]');
+  if (!root) return;
+  const track = root.querySelector('.review-track');
+  const nav = root.querySelector('.review-nav');
+  const count = root.querySelector('.review-count');
+  const cards = [...track.children];
+  for (let i = cards.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [cards[i], cards[j]] = [cards[j], cards[i]];
+  }
+  track.append(...cards);
+  track.scrollLeft = 0;
+
+  const step = () => cards[1].offsetLeft - cards[0].offsetLeft;
+  const perView = () => Math.max(1, Math.round(track.clientWidth / step()));
+  const index = () => Math.round(track.scrollLeft / step());
+
+  function markLong() {
+    cards.forEach(card => {
+      const quote = card.querySelector('blockquote');
+      let btn = card.querySelector('button');
+      if (card.classList.contains('is-open')) return;
+      card.classList.add('is-long');
+      const long = quote.scrollHeight > quote.clientHeight + 4;
+      card.classList.toggle('is-long', long);
+      if (long && !btn) {
+        btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = 'Read more';
+        btn.setAttribute('aria-expanded', 'false');
+        btn.addEventListener('click', () => {
+          const open = card.classList.toggle('is-open');
+          btn.textContent = open ? 'Read less' : 'Read more';
+          btn.setAttribute('aria-expanded', open);
+        });
+        card.querySelector('figcaption').append(btn);
+      }
+      if (btn) btn.hidden = !long;
+    });
+  }
+  function update() {
+    const first = index() + 1;
+    const last = Math.min(cards.length, first + perView() - 1);
+    count.textContent = (first === last ? first : first + '\u2013' + last) + ' of ' + cards.length;
+  }
+  nav.addEventListener('click', e => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    const max = cards.length - perView();
+    let to = index() + Number(btn.dataset.dir) * perView();
+    if (to > max) to = index() >= max ? 0 : max;
+    if (to < 0) to = index() <= 0 ? max : 0;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    track.scrollTo({ left: to * step(), behavior: still ? 'auto' : 'smooth' });
+  });
+  let timer;
+  track.addEventListener('scroll', () => { clearTimeout(timer); timer = setTimeout(update, 100); }, { passive: true });
+  window.addEventListener('resize', () => { markLong(); update(); });
+  nav.hidden = false;
+  markLong();
+  update();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(markLong);
+})();
+
+// Background videos: load near the screen, pause off screen, and stay on the still image
+// for visitors who prefer reduced motion or save data (they can still press play)
+document.querySelectorAll('[data-video]').forEach(box => {
+  const video = box.querySelector('video');
+  const btn = box.querySelector('.video-toggle');
+  const conn = navigator.connection || {};
+  let wanted = !(window.matchMedia('(prefers-reduced-motion: reduce)').matches || conn.saveData);
+  video.muted = true;
+
+  function play() {
+    if (!video.src) {
+      const phone = video.dataset.srcPhone && window.matchMedia('(max-width: 860px)').matches;
+      video.src = phone ? video.dataset.srcPhone : video.dataset.src;
+    }
+    const started = video.play();
+    if (started) started.catch(() => {}); // blocked autoplay: the still image and play button remain
+  }
+  function show() {
+    const on = !video.paused;
+    box.classList.toggle('is-playing', on);
+    btn.setAttribute('aria-label', on ? 'Pause background video' : 'Play background video');
+  }
+  video.addEventListener('playing', () => { box.classList.add('has-video'); show(); });
+  video.addEventListener('pause', show);
+  btn.addEventListener('click', () => {
+    wanted = video.paused;
+    if (wanted) play(); else video.pause();
+  });
+  btn.hidden = false;
+  if (!('IntersectionObserver' in window)) { if (wanted) play(); return; }
+  new IntersectionObserver(entries => {
+    const seen = entries[entries.length - 1].isIntersecting;
+    if (seen && wanted) play(); else if (!seen) video.pause();
+  }, { rootMargin: '100px 0px' }).observe(box);
+});
