@@ -57,7 +57,7 @@
 .mobile-nav { display: none; flex-direction: column; padding: 0 var(--gutter) var(--space-6); background: var(--color-dark); }
 .mobile-nav.open { display: flex; }
 .mobile-nav a { padding: 0.9rem 0; font-size: 1.0625rem; font-weight: 500; border-top: 1px solid rgba(255,255,255,0.14); }
-@media (max-width: 1080px) {
+@media (max-width: 1160px) {
   .header-nav { display: none; }
   .mobile-toggle { display: flex; }
 }
@@ -287,4 +287,53 @@
   .coach h3 { align-self: end; font-size: var(--text-xl); }
   .section .coach-title { align-self: start; margin: var(--space-1) 0 0; }
   .coach p:last-child { grid-column: 1 / -1; margin-top: var(--space-4); font-size: 1rem; line-height: 1.6; }
+}
+
+/* Example results panel, styled like the Footie Fit app */
+.dash-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.dash-grid .actions { margin-top: var(--space-6); }
+.dash { background: var(--color-dark); border-radius: var(--radius); padding: clamp(1.25rem, 2.5vw, 2rem); font-size: var(--text-sm); }
+.dash h3, .dash strong, .dash b, .dash li { color: #fff; }
+.dash p, .dash-top span { color: #b9c2bc; }
+.dash-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.25rem 1rem; padding-bottom: var(--space-4); border-bottom: 1px solid rgba(255,255,255,0.18); }
+.dash-sum { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-6) clamp(1.5rem, 4vw, 3rem); padding-block: var(--space-6); }
+.dash-big { display: block; font-family: var(--font-display); font-size: clamp(2.75rem, 5vw, 4rem); font-weight: 600; line-height: 1.1; color: #8fcba6 !important; }
+.dash h4 { font-size: var(--text-sm); font-weight: 600; color: #8fcba6; }
+.dash h4:not(:first-child) { margin-top: var(--space-4); }
+.dash ul { list-style: none; }
+.dash li { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr) 2.75rem; align-items: center; gap: var(--space-3); padding-block: 0.3rem; max-width: none; }
+.dash li i { height: 8px; border-radius: 4px; background: linear-gradient(#58a878, #58a878) 0 / var(--p) 100% no-repeat rgba(255,255,255,0.14); }
+.dash b { font-weight: 600; text-align: right; }
+.dash-charts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+.dash-chart { margin: 0; padding: var(--space-4); background: rgba(255,255,255,0.07); border-radius: var(--radius); }
+.dash-chart figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--space-3); color: #fff; }
+.dash-chart figcaption strong { color: #8fcba6; font-weight: 600; }
+.dash-chart svg { display: block; width: 100%; height: auto; margin-top: var(--space-2); }
+.dash-chart polyline { fill: none; stroke: #58a878; stroke-width: 2.5; }
+.dash-chart circle { fill: #8fcba6; }
+.dash-chart text { fill: #b9c2bc; font-size: 14px; text-anchor: middle; }
+.dash-chart .v { fill: #fff; font-weight: 600; }
+@media (max-width: 1000px) { .dash-grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) {
+  .dash-sum, .dash-charts { grid-template-columns: 1fr; }
+  .dash li { grid-template-columns: 9rem minmax(0, 1fr) 2.75rem; }
+}
+
+/* Private training page */
+.private-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.private-split > img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
+.private-more { margin-top: var(--space-6); }
+.private-note { margin-top: var(--space-8); max-width: none; }
+.private-note strong { color: var(--color-text); }
+.private-note .text-link { display: inline-block; margin-left: 0.35rem; }
+@media (max-width: 860px) { .private-split { grid-template-columns: 1fr; } }
+@media (max-width: 860px) {
+  .coach-grid--brief { grid-template-columns: 1fr 1fr; gap: var(--space-6) var(--space-4); }
+  .coach-grid--brief .coach { display: block; }
+  .coach-grid--brief .coach img { width: 100%; }
+}
+@media (max-width: 860px) {
+  .coach-grid--brief .coach img { margin-bottom: var(--space-3); }
+  .coach-grid--brief .coach h3 { font-size: 1.125rem; }
+  .coach-grid--brief .coach .coach-title { margin-top: 0; font-size: var(--text-sm); }
 }

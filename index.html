@@ -28,7 +28,7 @@
   <link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&display=swap" rel="stylesheet">
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="base.css?v=3">
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=16">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
@@ -48,6 +48,7 @@
         <a href="#about">About</a>
         <a href="#training">Training</a>
         <a href="speed-strength/">Speed &amp; Strength</a>
+        <a href="private-training/">Private Training</a>
         <a href="#coaches">Coaches</a>
         <a href="#results">Results</a>
         <a href="#contact" class="nav-cta" data-interest="group">Claim a free class</a>
@@ -60,6 +61,7 @@
         <a href="#about">About</a>
         <a href="#training">Training</a>
         <a href="speed-strength/">Speed &amp; Strength</a>
+        <a href="private-training/">Private Training</a>
         <a href="#coaches">Coaches</a>
         <a href="#results">Results</a>
         <a href="#contact">Contact</a>
@@ -98,18 +100,18 @@
           <p class="lead">Team practice builds the team. We build the athlete, with coached work on sprinting, cutting, stopping, strength, and conditioning.</p>
           <p>Our coaches have 10+ years of experience and have trained 500+ athletes from every club and level.</p>
           <ol class="steps">
-            <li><h3>Test</h3><p>We measure speed, jumping, agility, and strength.</p></li>
+            <li><h3>Test</h3><p>We measure where your athlete is starting from.</p></li>
             <li><h3>Train</h3><p>Your athlete works on what the results show they need.</p></li>
             <li><h3>Retest</h3><p>You see what has improved and what comes next.</p></li>
           </ol>
         </div>
         <div class="about-media">
         <div class="about-video" data-video>
-          <img src="video/jump-green.webp" alt="Footie Fit coach performing a drop jump test beside a tablet showing the results" width="720" height="1280" loading="lazy" decoding="async">
+          <img src="video/jump-green.webp" alt="Footie Fit coach jumping beside a tablet in the gym" width="720" height="1280" loading="lazy" decoding="async">
           <video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-src="video/jump-green.mp4"></video>
           <button type="button" class="video-toggle" aria-label="Play background video" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
         </div>
-          <img src="img/green-timing-800.webp" alt="Athlete sprinting past a timing sensor in the gym" width="800" height="800" loading="lazy" decoding="async">
+          <img src="img/green-timing-800.webp" alt="Athlete running in the gym" width="800" height="800" loading="lazy" decoding="async">
           <img src="img/green-results-800.webp" alt="Two Footie Fit coaches reviewing results on a tablet" width="800" height="800" loading="lazy" decoding="async">
         </div>
       </div>
@@ -151,6 +153,7 @@
               </ul>
               <div class="actions">
                 <a href="#contact" class="btn-outline" data-interest="private">Ask about private training</a>
+                <a href="private-training/" class="text-link">About private training</a>
               </div>
             </div>
           </article>
@@ -206,7 +209,36 @@
       </div>
     </section>
 
-    <section class="section section--tint" id="results">
+    <section class="section" id="results">
+      <div class="wrap dash-grid">
+        <div>
+          <h2>See the Progress</h2>
+          <p class="lead">After an assessment, you can see where your athlete is strong, what to work on next, and how their scores have changed.</p>
+          <p>Percentiles compare your athlete with other Footie Fit athletes. A 66th percentile score is better than about 66 out of 100 of them.</p>
+          <div class="actions"><a href="#contact" class="btn-outline" data-interest="assessment">Ask about an assessment</a></div>
+        </div>
+        <div class="dash" role="group" aria-label="Example athlete results">
+          <div class="dash-top"><h3>Example athlete</h3><span>Sample scores</span></div>
+          <div class="dash-sum">
+            <div><p>Overall percentile</p><strong class="dash-big">66th</strong><p>Last time 54th</p></div>
+            <div><h4>Strongest</h4><ul><li><span>Speed</span><i style="--p:84%"></i><b>84th</b></li><li><span>Power</span><i style="--p:77%"></i><b>77th</b></li><li><span>Strength</span><i style="--p:71%"></i><b>71st</b></li></ul>
+            <h4>Focus next</h4><ul><li><span>Conditioning</span><i style="--p:52%"></i><b>52nd</b></li><li><span>Agility</span><i style="--p:46%"></i><b>46th</b></li></ul></div>
+          </div>
+          <div class="dash-charts">
+            <figure class="dash-chart">
+              <figcaption><span>Speed</span><strong>Up 16</strong></figcaption>
+              <svg viewBox="0 0 300 104" role="img" aria-label="Speed percentile: Jan 68th, Apr 75th, Aug 84th"><polyline points="30,72 150,54 270,30"/><circle cx="30" cy="72" r="4.5"/><text class="v" x="30" y="60">68th</text><text x="30" y="100">Jan</text><circle cx="150" cy="54" r="4.5"/><text class="v" x="150" y="42">75th</text><text x="150" y="100">Apr</text><circle cx="270" cy="30" r="4.5"/><text class="v" x="270" y="18">84th</text><text x="270" y="100">Aug</text></svg>
+            </figure>
+            <figure class="dash-chart">
+              <figcaption><span>Power</span><strong>Up 17</strong></figcaption>
+              <svg viewBox="0 0 300 104" role="img" aria-label="Power percentile: Jan 60th, Apr 69th, Aug 77th"><polyline points="30,72 150,50 270,30"/><circle cx="30" cy="72" r="4.5"/><text class="v" x="30" y="60">60th</text><text x="30" y="100">Jan</text><circle cx="150" cy="50" r="4.5"/><text class="v" x="150" y="38">69th</text><text x="150" y="100">Apr</text><circle cx="270" cy="30" r="4.5"/><text class="v" x="270" y="18">77th</text><text x="270" y="100">Aug</text></svg>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="reviews">
       <div class="wrap">
         <div class="section-head"><h2>What Families and Athletes Say</h2></div>
         <div class="reviews" data-reviews>
@@ -390,6 +422,7 @@
         <a href="#about">About</a>
         <a href="#training">Training</a>
         <a href="speed-strength/">Speed &amp; Strength</a>
+        <a href="private-training/">Private Training</a>
         <a href="#coaches">Coaches</a>
         <a href="#results">Results</a>
         <a href="#contact">Contact</a>
