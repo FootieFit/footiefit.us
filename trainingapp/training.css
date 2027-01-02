@@ -452,7 +452,7 @@
 .fft.co .tm{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;padding:14px 10px}
 .fft.co .tm>div,.fft.co .thr>div{display:grid;gap:16px;align-content:start;min-width:0}
 .fft.co .ro{width:100%;border-collapse:collapse;min-width:560px}
-.fft.co .tw{overflow-x:auto}
+.fft.co .tw{overflow-x:auto;position:relative}
 .fft.co .ro th{text-align:left;text-transform:uppercase;color:#555;font-size:13.5px;padding:8px 15px}
 .fft.co .ro th span{font-weight:400;text-transform:none}
 .fft.co .ro td{padding:3px 15px;height:40px}
@@ -528,7 +528,7 @@
 @media(hover:none){.fft.co .hv{opacity:1;pointer-events:auto}.fft.co .xh .xr{padding-right:72px}.fft.co .pa{display:flex}}
 @media(max-width:1099px){.fft.co .thr{grid-template-columns:repeat(2,minmax(0,1fr))}.fft.co .cr.far{display:none!important}.fft.co .wide_{display:none}}
 @media(max-width:899px){.fft.co .prow{grid-template-columns:minmax(0,1fr) 46px 100px}.fft.co .prow>span:nth-of-type(-n+2){display:none}.fft.co .trow{grid-template-columns:42px minmax(0,1fr) 92px}.fft.co .trow>span:last-child{display:none}.fft.co .tm,.fft.co .split{grid-template-columns:minmax(0,1fr)}.fft.co .split>div+div{border-left:0;border-top:1px solid #ddd}.fft.co .lib{grid-template-columns:210px minmax(0,1fr)}.fft.co .bar{gap:8px;flex-wrap:wrap}.fft.co .bar select{width:150px}
-.fft.co .cbr{flex-wrap:wrap}.fft.co .cbr nav{flex:1 0 100%}.fft.co .acts{margin:0;padding:0 10px 8px;overflow-x:visible;gap:8px;flex-wrap:wrap}}
+.fft.co .cbr{flex-wrap:wrap}.fft.co .cbr nav{flex:1 0 100%}.fft.co .acts{flex:1 1 100%;min-width:0;margin:0;padding:0 10px 8px;overflow-x:visible;gap:8px;flex-wrap:wrap}}
 @media(max-width:699px){.fft.co .two,.fft.co .thr{grid-template-columns:minmax(0,1fr)}.fft.co .two.ahd,.fft.co .tm,.fft.co .thr{padding:8px 4px}
 .fft.co input,.fft.co select,.fft.co textarea,.fft.co label>input,.fft.co label>select,.fft.co label>textarea{font-size:16px}
 .fft.co .tbr{gap:4px;padding:0 8px}.fft.co .org img{height:20px}.fft.co .acct summary b{display:none}.fft.co .acct{padding-left:6px}.fft.co .bl>div{position:fixed;left:8px;right:8px;top:86px;width:auto}
